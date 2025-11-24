@@ -1,0 +1,26 @@
+{
+    "name": "Infrastructure.DI",
+    "rootNamespace": "Infrastructure.DI",
+    "references": [
+        "Domain",
+        "UseCases",
+        "Repositories",
+        "Presentation",
+        "Infrastructure",
+        "UniTask",
+        "MessagePipe",
+        "VContainer",
+        "Unity.InputSystem",
+        "R3.Unity",
+        "MessagePipe.VContainer"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

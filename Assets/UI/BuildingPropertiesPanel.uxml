@@ -1,0 +1,10 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <ui:VisualElement name="BuildingPropertiesPanel" style="position: absolute; right: 10px; bottom: 10px; width: 250px; background-color: rgba(0, 0, 0, 0.8); padding: 15px; border-radius: 5px; display: none;">
+        <ui:Label name="BuildingNameLabel" text="Building Name" style="font-size: 18px; -unity-font-style: bold; margin-bottom: 10px;" />
+        <ui:Label name="BuildingLevelLabel" text="Level: 1" style="font-size: 14px; margin-bottom: 5px;" />
+        <ui:Label name="BuildingIncomeLabel" text="Income: 10 gold/tick" style="font-size: 14px; margin-bottom: 15px;" />
+        <ui:Button name="UpgradeButton" text="Upgrade (Cost: 100)" style="height: 30px; margin-bottom: 5px;" />
+        <ui:Button name="MoveButton" text="Move" style="height: 30px; margin-bottom: 5px;" />
+        <ui:Button name="DeleteButton" text="Delete" style="height: 30px; background-color: rgb(139, 0, 0);" />
+    </ui:VisualElement>
+</ui:UXML>

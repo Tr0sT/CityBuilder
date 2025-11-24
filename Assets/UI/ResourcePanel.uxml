@@ -1,0 +1,6 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <ui:VisualElement name="ResourcePanel" style="position: absolute; right: 10px; top: 10px; flex-direction: row; background-color: rgba(0, 0, 0, 0.7); padding: 10px; border-radius: 5px;">
+        <ui:Label text="Gold:" style="color: rgb(255, 215, 0); font-size: 20px; -unity-font-style: bold; margin-right: 10px;" />
+        <ui:Label name="GoldLabel" text="1000" style="color: rgb(255, 255, 255); font-size: 20px; min-width: 80px;" />
+    </ui:VisualElement>
+</ui:UXML>
