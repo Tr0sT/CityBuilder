@@ -1,0 +1,27 @@
+.building-button {
+    width: 100px;
+    height: 60px;
+    margin-right: 5px;
+    background-color: rgba(50, 50, 50, 0.9);
+    border-color: rgba(100, 100, 100, 1);
+    border-width: 2px;
+    color: rgb(200, 200, 200);
+    transition-duration: 0.2s;
+}
+
+.building-button:hover {
+    background-color: rgba(70, 70, 70, 0.9);
+    border-color: rgba(150, 150, 150, 1);
+}
+
+.building-button.active {
+    background-color: rgba(0, 120, 215, 0.9);
+    border-color: rgba(0, 150, 255, 1);
+    color: rgb(255, 255, 255);
+    border-width: 3px;
+}
+
+.building-button.active:hover {
+    background-color: rgba(0, 140, 235, 0.9);
+    border-color: rgba(50, 170, 255, 1);
+}

@@ -27,6 +27,7 @@ namespace Infrastructure.DI
             builder.RegisterMessageBroker<Domain.MessagesDTO.PlaceBuildingDTO>(options);
             builder.RegisterMessageBroker<Domain.MessagesDTO.RemoveBuildingDTO>(options);
             builder.RegisterMessageBroker<Domain.MessagesDTO.MoveBuildingDTO>(options);
+            builder.RegisterMessageBroker<Domain.MessagesDTO.EnterMoveModeDTO>(options);
             builder.RegisterMessageBroker<Domain.MessagesDTO.UpgradeBuildingDTO>(options);
             builder.RegisterMessageBroker<Domain.MessagesDTO.BuildingPlacedDTO>(options);
             builder.RegisterMessageBroker<Domain.MessagesDTO.BuildingRemovedDTO>(options);
@@ -62,10 +63,11 @@ namespace Infrastructure.DI
             builder.Register<BuildingSelectionPresenter>(Lifetime.Singleton);
             builder.Register<BuildingPropertiesPresenter>(Lifetime.Singleton);
 
-            builder.Register<Presentation.BuildingPlacementController>(Lifetime.Singleton);
-            builder.Register<Presentation.BuildingSelectionController>(Lifetime.Singleton);
+            builder.Register<Presentation.BuildingPlacementController>(Lifetime.Singleton).AsImplementedInterfaces();
+            builder.Register<Presentation.BuildingSelectionController>(Lifetime.Singleton).AsImplementedInterfaces();
+            builder.Register<Presentation.BuildingMoveController>(Lifetime.Singleton).AsImplementedInterfaces();
 
-            builder.Register<InputService>(Lifetime.Singleton);
+            builder.Register<InputService>(Lifetime.Singleton).AsImplementedInterfaces().AsSelf();
 
             builder.RegisterEntryPoint<GameInitializer>();
         }

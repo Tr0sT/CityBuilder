@@ -7,7 +7,6 @@ using Presentation.Views;
 using Repositories;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.InputSystem;
 using VContainer;
 using VContainer.Unity;
 
@@ -20,6 +19,8 @@ namespace Presentation
         [Inject] private readonly BuildingConfigRepository _configRepository;
         [Inject] private readonly ISubscriber<BuildingTypeSelectedDTO> _typeSelectedSubscriber;
         [Inject] private readonly ISubscriber<BuildingPlacedDTO> _placedSubscriber;
+        [Inject] private readonly ISubscriber<BuildingRemovedDTO> _removedSubscriber;
+        [Inject] private readonly ISubscriber<BuildingMovedDTO> _movedSubscriber;
         [Inject] private readonly IPublisher<PlaceBuildingDTO> _placePublisher;
 
         private readonly Dictionary<GridPosition, BuildingView> _buildingViews = new();
@@ -32,6 +33,8 @@ namespace Presentation
             _mainCamera = Camera.main;
             _typeSelectedSubscriber.Subscribe(HandleBuildingTypeSelected);
             _placedSubscriber.Subscribe(HandleBuildingPlaced);
+            _removedSubscriber.Subscribe(HandleBuildingRemoved);
+            _movedSubscriber.Subscribe(HandleBuildingMoved);
         }
 
         public void Tick()
@@ -71,14 +74,32 @@ namespace Presentation
             _buildingViews[dto.Building.Position] = buildingView;
         }
 
+        private void HandleBuildingRemoved(BuildingRemovedDTO dto)
+        {
+            if (_buildingViews.TryGetValue(dto.Position, out var buildingView))
+            {
+                Object.Destroy(buildingView.gameObject);
+                _buildingViews.Remove(dto.Position);
+            }
+        }
+
+        private void HandleBuildingMoved(BuildingMovedDTO dto)
+        {
+            if (_buildingViews.TryGetValue(dto.FromPosition, out var buildingView))
+            {
+                _buildingViews.Remove(dto.FromPosition);
+                buildingView.UpdatePosition(dto.ToPosition);
+                _buildingViews[dto.ToPosition] = buildingView;
+            }
+        }
+
         private void UpdateGhostPosition()
         {
-            var mouse = Mouse.current;
-            if (mouse == null || _mainCamera == null)
+            if (_mainCamera == null)
                 return;
 
-            var mousePosition = mouse.position.ReadValue();
-            var ray = _mainCamera.ScreenPointToRay(new Vector3(mousePosition.x, mousePosition.y, 0));
+            var mousePosition = Input.mousePosition;
+            var ray = _mainCamera.ScreenPointToRay(mousePosition);
 
             if (Physics.Raycast(ray, out var hit))
             {
@@ -113,12 +134,11 @@ namespace Presentation
 
         private void HandlePlacementInput()
         {
-            var mouse = Mouse.current;
-            if (mouse == null || !mouse.leftButton.wasPressedThisFrame)
+            if (!Input.GetMouseButtonDown(0))
                 return;
 
-            var mousePosition = mouse.position.ReadValue();
-            var ray = _mainCamera.ScreenPointToRay(new Vector3(mousePosition.x, mousePosition.y, 0));
+            var mousePosition = Input.mousePosition;
+            var ray = _mainCamera.ScreenPointToRay(mousePosition);
 
             if (Physics.Raycast(ray, out var hit))
             {
@@ -129,7 +149,9 @@ namespace Presentation
                     _placePublisher.Publish(new PlaceBuildingDTO
                     {
                         Type = _selectedBuildingType,
-                        Position = gridPosition
+                        Position = gridPosition,
+                        Level = 1,
+                        IsLoadOperation = false
                     });
                 }
             }

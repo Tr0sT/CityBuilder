@@ -4,10 +4,20 @@ using System;
 
 namespace Domain.Models
 {
+    /// <summary>
+    /// Структура, представляющая позицию на сетке карты.
+    /// </summary>
     [Serializable]
     public struct GridPosition : IEquatable<GridPosition>
     {
+        /// <summary>
+        /// Координата X на сетке.
+        /// </summary>
         public int X { get; set; }
+        
+        /// <summary>
+        /// Координата Y на сетке.
+        /// </summary>
         public int Y { get; set; }
 
         public GridPosition(int x, int y)

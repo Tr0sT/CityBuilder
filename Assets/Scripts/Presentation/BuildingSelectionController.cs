@@ -4,7 +4,6 @@ using Domain.Models;
 using Presentation.Views;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.InputSystem;
 using VContainer;
 using VContainer.Unity;
 
@@ -28,12 +27,14 @@ namespace Presentation
 
         private void HandleSelectionInput()
         {
-            var mouse = Mouse.current;
-            if (mouse == null || !mouse.leftButton.wasPressedThisFrame)
+            if (!Input.GetMouseButtonDown(0))
                 return;
 
-            var mousePosition = mouse.position.ReadValue();
-            var ray = _mainCamera.ScreenPointToRay(new Vector3(mousePosition.x, mousePosition.y, 0));
+            if (_selectionModel.IsInMoveMode)
+                return;
+
+            var mousePosition = Input.mousePosition;
+            var ray = _mainCamera.ScreenPointToRay(mousePosition);
 
             if (Physics.Raycast(ray, out var hit))
             {

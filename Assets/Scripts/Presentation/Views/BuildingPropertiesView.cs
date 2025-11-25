@@ -6,6 +6,9 @@ using UnityEngine.UIElements;
 
 namespace Presentation.Views
 {
+    /// <summary>
+    /// View для отображения свойств выбранного здания и управления им.
+    /// </summary>
     [RequireComponent(typeof(UIDocument))]
     public class BuildingPropertiesView : MonoBehaviour
     {
@@ -60,6 +63,14 @@ namespace Presentation.Views
                 _panel.style.display = DisplayStyle.None;
         }
 
+        /// <summary>
+        /// Обновляет информацию о здании в UI.
+        /// </summary>
+        /// <param name="name">Название здания.</param>
+        /// <param name="level">Текущий уровень.</param>
+        /// <param name="income">Доход за тик.</param>
+        /// <param name="upgradeCost">Стоимость улучшения.</param>
+        /// <param name="canUpgrade">Можно ли улучшить здание.</param>
         public void UpdateBuildingInfo(string name, int level, int income, int upgradeCost, bool canUpgrade)
         {
             if (_nameLabel != null)
@@ -70,8 +81,15 @@ namespace Presentation.Views
                 _incomeLabel.text = $"Income: {income} gold/tick";
             if (_upgradeButton != null)
             {
-                _upgradeButton.text = canUpgrade ? $"Upgrade (Cost: {upgradeCost})" : "Max Level";
-                _upgradeButton.SetEnabled(canUpgrade);
+                if (canUpgrade)
+                {
+                    _upgradeButton.text = $"Upgrade (Cost: {upgradeCost})";
+                    _upgradeButton.style.display = DisplayStyle.Flex;
+                }
+                else
+                {
+                    _upgradeButton.style.display = DisplayStyle.None;
+                }
             }
         }
     }

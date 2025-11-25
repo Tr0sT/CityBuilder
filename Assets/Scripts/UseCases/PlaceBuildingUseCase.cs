@@ -9,6 +9,9 @@ using VContainer.Unity;
 
 namespace UseCases
 {
+    /// <summary>
+    /// Сценарий использования для размещения здания на карте.
+    /// </summary>
     public class PlaceBuildingUseCase : IInitializable
     {
         [Inject] private readonly GridModel _gridModel;
@@ -34,21 +37,27 @@ namespace UseCases
             if (config == null)
                 return;
 
-            var cost = config.GetCostForLevel(1);
-            if (!_resourceModel.CanAfford(cost))
-                return;
+            var level = dto.Level > 0 ? dto.Level : 1;
+            
+            if (!dto.IsLoadOperation)
+            {
+                var cost = config.GetCostForLevel(level);
+                if (!_resourceModel.CanAfford(cost))
+                    return;
 
-            if (!_resourceModel.Spend(cost))
-                return;
+                if (!_resourceModel.Spend(cost))
+                    return;
+            }
 
-            var building = new BuildingData(dto.Type, dto.Position, 1);
+            var building = new BuildingData(dto.Type, dto.Position, level);
             
             if (_gridModel.TryPlaceBuilding(dto.Position, building))
             {
                 _placedPublisher.Publish(new BuildingPlacedDTO { Building = building });
             }
-            else
+            else if (!dto.IsLoadOperation)
             {
+                var cost = config.GetCostForLevel(level);
                 _resourceModel.Add(cost);
             }
         }

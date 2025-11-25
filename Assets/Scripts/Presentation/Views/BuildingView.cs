@@ -18,6 +18,18 @@ namespace Presentation.Views
             Data = data;
 
             transform.position = new Vector3(position.X, 0, position.Y);
+            
+            EnsureCollider();
+        }
+        
+        private void EnsureCollider()
+        {
+            if (GetComponent<Collider>() == null)
+            {
+                var boxCollider = gameObject.AddComponent<BoxCollider>();
+                boxCollider.size = new Vector3(1f, 2f, 1f);
+                boxCollider.center = new Vector3(0f, 1f, 0f);
+            }
         }
 
         public void UpdatePosition(GridPosition newPosition)

@@ -9,6 +9,9 @@ using VContainer.Unity;
 
 namespace UseCases
 {
+    /// <summary>
+    /// Сценарий использования для улучшения здания.
+    /// </summary>
     public class UpgradeBuildingUseCase : IInitializable
     {
         [Inject] private readonly GridModel _gridModel;

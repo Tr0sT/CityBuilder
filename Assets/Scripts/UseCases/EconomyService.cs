@@ -10,6 +10,9 @@ using VContainer.Unity;
 
 namespace UseCases
 {
+    /// <summary>
+    /// Сервис экономики, управляющий пассивным доходом от зданий.
+    /// </summary>
     public class EconomyService : IInitializable, IDisposable
     {
         [Inject] private readonly ResourceModel _resourceModel;

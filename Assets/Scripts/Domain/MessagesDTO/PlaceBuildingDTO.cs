@@ -8,5 +8,7 @@ namespace Domain.MessagesDTO
     {
         public BuildingType Type { get; set; }
         public GridPosition Position { get; set; }
+        public int Level { get; set; }
+        public bool IsLoadOperation { get; set; }
     }
 }

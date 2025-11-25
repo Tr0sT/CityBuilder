@@ -8,6 +8,9 @@ using VContainer.Unity;
 
 namespace UseCases
 {
+    /// <summary>
+    /// Сценарий использования для перемещения здания на карте.
+    /// </summary>
     public class MoveBuildingUseCase : IInitializable
     {
         [Inject] private readonly GridModel _gridModel;
@@ -37,8 +40,6 @@ namespace UseCases
 
             if (_gridModel.TryRemoveBuilding(dto.FromPosition))
             {
-                building.Position = dto.ToPosition;
-                
                 if (_gridModel.TryPlaceBuilding(dto.ToPosition, building))
                 {
                     _movedPublisher.Publish(new BuildingMovedDTO 

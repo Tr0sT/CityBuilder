@@ -1,6 +1,8 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
     <ui:VisualElement name="SaveLoadPanel" style="position: absolute; left: 10px; top: 10px; flex-direction: row; background-color: rgba(0, 0, 0, 0.7); padding: 10px; border-radius: 5px;">
         <ui:Button name="SaveButton" text="Save" style="width: 80px; height: 30px; margin-right: 5px;" />
-        <ui:Button name="LoadButton" text="Load" style="width: 80px; height: 30px;" />
+        <ui:Button name="LoadButton" text="Load" style="width: 80px; height: 30px; margin-right: 5px;" />
+        <ui:Button name="ClearButton" text="Clear" style="width: 80px; height: 30px; margin-right: 10px;" />
+        <ui:Label name="AutoSaveTimerLabel" text="Autosave: 60s" style="color: white; -unity-text-align: middle-left; margin-left: 5px;" />
     </ui:VisualElement>
 </ui:UXML>

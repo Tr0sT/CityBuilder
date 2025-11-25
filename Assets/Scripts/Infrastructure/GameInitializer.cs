@@ -18,8 +18,6 @@ namespace Infrastructure
         [Inject] private readonly EconomyService _economyService;
         [Inject] private readonly BuildingSelectionPresenter _buildingSelectionPresenter;
         [Inject] private readonly BuildingPropertiesPresenter _buildingPropertiesPresenter;
-        [Inject] private readonly BuildingPlacementController _buildingPlacementController;
-        [Inject] private readonly InputService _inputService;
 
         private readonly List<IInitializable> _initializables = new();
 
@@ -38,8 +36,6 @@ namespace Infrastructure
             _initializables.Add(_economyService);
             _initializables.Add(_buildingSelectionPresenter);
             _initializables.Add(_buildingPropertiesPresenter);
-            _initializables.Add(_buildingPlacementController);
-            _initializables.Add(_inputService);
         }
 
         private void InitializeAll()

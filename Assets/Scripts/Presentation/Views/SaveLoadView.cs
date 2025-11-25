@@ -17,6 +17,8 @@ namespace Presentation.Views
         private VisualElement? _root;
         private Button? _saveButton;
         private Button? _loadButton;
+        private Button? _clearButton;
+        private Label? _autoSaveTimerLabel;
 
         private void Awake()
         {
@@ -29,9 +31,21 @@ namespace Presentation.Views
         {
             _saveButton = _root.Q<Button>("SaveButton");
             _loadButton = _root.Q<Button>("LoadButton");
+            _clearButton = _root.Q<Button>("ClearButton");
+            _autoSaveTimerLabel = _root.Q<Label>("AutoSaveTimerLabel");
 
             _saveButton?.RegisterCallback<ClickEvent>(evt => _saveLoadService?.Save());
             _loadButton?.RegisterCallback<ClickEvent>(evt => _saveLoadService?.Load());
+            _clearButton?.RegisterCallback<ClickEvent>(evt => _saveLoadService?.Clear());
+        }
+
+        private void Update()
+        {
+            if (_autoSaveTimerLabel != null && _saveLoadService != null)
+            {
+                var seconds = _saveLoadService.GetSecondsUntilAutoSave();
+                _autoSaveTimerLabel.text = $"Autosave: {seconds}s";
+            }
         }
     }
 }

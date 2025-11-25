@@ -1,7 +1,6 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <Style src="BuildingSelectionPanel.uss" />
     <ui:VisualElement name="BuildingSelectionPanel" style="position: absolute; left: 10px; bottom: 10px; flex-direction: row; background-color: rgba(0, 0, 0, 0.7); padding: 10px; border-radius: 5px;">
-        <ui:Button name="HouseButton" text="House (1)" style="width: 100px; height: 60px; margin-right: 5px;" />
-        <ui:Button name="FarmButton" text="Farm (2)" style="width: 100px; height: 60px; margin-right: 5px;" />
-        <ui:Button name="MineButton" text="Mine (3)" style="width: 100px; height: 60px;" />
+        <ui:VisualElement name="ButtonsContainer" style="flex-direction: row;" />
     </ui:VisualElement>
 </ui:UXML>

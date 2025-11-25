@@ -10,11 +10,11 @@ namespace Presentation.Views
 {
     public class GridView : MonoBehaviour, IInitializable
     {
-        [SerializeField] private GameObject? _cellPrefab;
-        [SerializeField] private Transform? _gridContainer;
-        [SerializeField] private Material? _normalMaterial;
-        [SerializeField] private Material? _canPlaceMaterial;
-        [SerializeField] private Material? _cannotPlaceMaterial;
+        [SerializeField] private GameObject _cellPrefab = null!;
+        [SerializeField] private Transform _gridContainer = null!;
+        [SerializeField] private Material _normalMaterial = null!;
+        [SerializeField] private Material _canPlaceMaterial = null!;
+        [SerializeField] private Material _cannotPlaceMaterial = null!;
 
         [Inject] private GridModel _gridModel = null!;
 
@@ -29,9 +29,6 @@ namespace Presentation.Views
 
         private void InitializeGrid()
         {
-            if (_cellPrefab == null || _gridContainer == null || _gridModel == null)
-                return;
-
             for (int x = 0; x < _gridModel.Width; x++)
             {
                 for (int y = 0; y < _gridModel.Height; y++)

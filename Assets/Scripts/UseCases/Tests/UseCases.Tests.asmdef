@@ -1,0 +1,27 @@
+{
+    "name": "UseCases.Tests",
+    "rootNamespace": "UseCases.Tests",
+    "references": [
+        "Domain",
+        "R3.Unity",
+        "UnityEditor.TestRunner",
+        "UnityEngine.TestRunner",
+        "UniTask"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll",
+        "R3.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

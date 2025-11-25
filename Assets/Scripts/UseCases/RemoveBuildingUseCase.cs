@@ -8,6 +8,9 @@ using VContainer.Unity;
 
 namespace UseCases
 {
+    /// <summary>
+    /// Сценарий использования для удаления здания с карты.
+    /// </summary>
     public class RemoveBuildingUseCase : IInitializable
     {
         [Inject] private readonly GridModel _gridModel;

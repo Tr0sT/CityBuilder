@@ -32,6 +32,8 @@ namespace Presentation.Views
             if (_resourceModel == null)
                 return;
             
+            UpdateGold(_resourceModel.Gold.CurrentValue);
+            
             _subscription = _resourceModel.Gold.Subscribe(UpdateGold);
         }
 

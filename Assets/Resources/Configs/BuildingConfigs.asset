@@ -16,21 +16,33 @@ MonoBehaviour:
   - <Type>k__BackingField: 1
     <Name>k__BackingField: House
     <BaseCost>k__BackingField: 100
-    <BaseIncome>k__BackingField: 10
-    <MaxLevel>k__BackingField: 5
-    <UpgradeCostMultiplier>k__BackingField: 2
     <Prefab>k__BackingField: {fileID: 194239030975431606, guid: 7ec49fbc604d1384ebf5832c4fe52e5d, type: 3}
+    <Levels>k__BackingField:
+    - <Level>k__BackingField: 1
+      <UpgradeCost>k__BackingField: 20
+      <Income>k__BackingField: 50
+    - <Level>k__BackingField: 2
+      <UpgradeCost>k__BackingField: 30
+      <Income>k__BackingField: 100
   - <Type>k__BackingField: 2
     <Name>k__BackingField: Farm
     <BaseCost>k__BackingField: 150
-    <BaseIncome>k__BackingField: 15
-    <MaxLevel>k__BackingField: 5
-    <UpgradeCostMultiplier>k__BackingField: 2
     <Prefab>k__BackingField: {fileID: 7808112378036698377, guid: 950bfe91979b30c4497ac71c0a03537c, type: 3}
+    <Levels>k__BackingField:
+    - <Level>k__BackingField: 1
+      <UpgradeCost>k__BackingField: 20
+      <Income>k__BackingField: 50
+    - <Level>k__BackingField: 2
+      <UpgradeCost>k__BackingField: 30
+      <Income>k__BackingField: 100
   - <Type>k__BackingField: 3
     <Name>k__BackingField: Mine
     <BaseCost>k__BackingField: 200
-    <BaseIncome>k__BackingField: 20
-    <MaxLevel>k__BackingField: 5
-    <UpgradeCostMultiplier>k__BackingField: 2
     <Prefab>k__BackingField: {fileID: 7209346761771875977, guid: e1f3f612f6724514d8c5769e8dd09a6d, type: 3}
+    <Levels>k__BackingField:
+    - <Level>k__BackingField: 1
+      <UpgradeCost>k__BackingField: 20
+      <Income>k__BackingField: 50
+    - <Level>k__BackingField: 2
+      <UpgradeCost>k__BackingField: 30
+      <Income>k__BackingField: 100

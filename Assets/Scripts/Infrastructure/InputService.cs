@@ -3,7 +3,7 @@
 using Domain.MessagesDTO;
 using Domain.Models;
 using MessagePipe;
-using UnityEngine.InputSystem;
+using UnityEngine;
 using VContainer;
 using VContainer.Unity;
 
@@ -26,26 +26,22 @@ namespace Infrastructure
 
         private void HandleHotkeys()
         {
-            var keyboard = Keyboard.current;
-            if (keyboard == null)
-                return;
-
-            if (keyboard.digit1Key.wasPressedThisFrame)
+            if (Input.GetKeyDown(KeyCode.Alpha1))
             {
                 _selectPublisher.Publish(new BuildingTypeSelectedDTO { Type = BuildingType.House });
             }
 
-            if (keyboard.digit2Key.wasPressedThisFrame)
+            if (Input.GetKeyDown(KeyCode.Alpha2))
             {
                 _selectPublisher.Publish(new BuildingTypeSelectedDTO { Type = BuildingType.Farm });
             }
 
-            if (keyboard.digit3Key.wasPressedThisFrame)
+            if (Input.GetKeyDown(KeyCode.Alpha3))
             {
                 _selectPublisher.Publish(new BuildingTypeSelectedDTO { Type = BuildingType.Mine });
             }
 
-            if (keyboard.deleteKey.wasPressedThisFrame)
+            if (Input.GetKeyDown(KeyCode.Delete))
             {
                 var selectedBuilding = _selectionModel.SelectedBuilding.CurrentValue;
                 if (selectedBuilding != null)
